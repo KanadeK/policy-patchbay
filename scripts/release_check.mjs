@@ -4,12 +4,18 @@ import { resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const root = resolve(import.meta.dirname, "..");
-const run = (command, args) =>
-  execFileSync(command, args, {
-    cwd: root,
-    encoding: "utf8",
-    shell: process.platform === "win32",
-  }).trim();
+const run = (command, args, allowFailure = false) => {
+  try {
+    return execFileSync(command, args, {
+      cwd: root,
+      encoding: "utf8",
+      shell: process.platform === "win32",
+    }).trim();
+  } catch (error) {
+    if (allowFailure && typeof error.stdout === "string") return error.stdout.trim();
+    throw error;
+  }
+};
 const manifest = JSON.parse(
   await readFile(resolve(root, "package.json"), "utf8"),
 );
@@ -36,7 +42,7 @@ const tracked = run("git", [
   marker.source,
   "--",
   ":!docs/ROADMAP.md",
-]);
+], true);
 if (tracked) throw new Error(`Forbidden delivery marker found:\n${tracked}`);
 run("npm", ["run", "lint"]);
 run("npm", ["run", "typecheck"]);
