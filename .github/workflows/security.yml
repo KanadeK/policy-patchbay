@@ -13,4 +13,4 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
-      - run: git grep -nEi '(api[_-]?key|secret|token|password)\s*[:=]\s*["'"'][^"'"']{8,}' || true
+      - run: node scripts/secret_scan.mjs

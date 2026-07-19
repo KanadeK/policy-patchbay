@@ -12,7 +12,8 @@ const run = (command, args, allowFailure = false) => {
       shell: process.platform === "win32",
     }).trim();
   } catch (error) {
-    if (allowFailure && typeof error.stdout === "string") return error.stdout.trim();
+    if (allowFailure && typeof error.stdout === "string")
+      return error.stdout.trim();
     throw error;
   }
 };
@@ -36,13 +37,11 @@ const marker = new RegExp(
     "holder|coming soon|lorem ipsum",
   "i",
 );
-const tracked = run("git", [
-  "grep",
-  "-nE",
-  marker.source,
-  "--",
-  ":!docs/ROADMAP.md",
-], true);
+const tracked = run(
+  "git",
+  ["grep", "-nE", marker.source, "--", ":!docs/ROADMAP.md"],
+  true,
+);
 if (tracked) throw new Error(`Forbidden delivery marker found:\n${tracked}`);
 run("npm", ["run", "lint"]);
 run("npm", ["run", "typecheck"]);
