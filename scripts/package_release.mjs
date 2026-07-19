@@ -39,6 +39,16 @@ await new Promise((resolveArchive, rejectArchive) => {
   stream.on("close", resolveArchive);
   stream.on("error", rejectArchive);
 });
+const webArchivePath = resolve(output, `${slug}-${version}-web.zip`);
+const webArchive = archiver("zip", { zlib: { level: 9 } });
+const webStream = createWriteStream(webArchivePath);
+webArchive.directory(resolve(root, "dist"), `${slug}-${version}-web`);
+webArchive.pipe(webStream);
+await webArchive.finalize();
+await new Promise((resolveArchive, rejectArchive) => {
+  webStream.on("close", resolveArchive);
+  webStream.on("error", rejectArchive);
+});
 const assets = await readdir(output, { withFileTypes: true });
 const files = assets
   .filter((entry) => entry.isFile())
