@@ -1,0 +1,11 @@
+name: Bug report
+description: Report an unexpected analysis result
+body:
+  - type: textarea
+    attributes:
+      {
+        label: Input,
+        description: Provide a sanitized reproducer; never include secrets.,
+      }
+  - type: textarea
+    attributes: { label: Expected and actual result }

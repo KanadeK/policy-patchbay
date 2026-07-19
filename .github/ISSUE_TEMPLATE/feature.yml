@@ -1,0 +1,7 @@
+name: Feature request
+description: Propose an import, explanation, or visualization improvement
+body:
+  - type: textarea
+    attributes: { label: Problem }
+  - type: textarea
+    attributes: { label: Proposed behavior }
