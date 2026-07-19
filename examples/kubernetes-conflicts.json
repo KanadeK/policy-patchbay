@@ -1,21 +1,141 @@
 {
   "rules": [
-    {"id":"deny-privileged","name":"Deny privileged pods","source":"rego","decision":"deny","selector":{"kind":"Pod","labels":{"security":"privileged"}},"enabled":true,"priority":0,"description":"Baseline workload hardening."},
-    {"id":"allow-builder-privileged","name":"Allow builder pods","source":"manifest","decision":"allow","selector":{"kind":"Pod","namespace":"build","labels":{"security":"privileged"}},"enabled":true,"priority":0,"description":"Build images need elevated access."},
-    {"id":"deny-latest-image","name":"Deny latest image tag","source":"conftest","decision":"deny","selector":{"kind":"Deployment","labels":{"imageTag":"latest"}},"enabled":true,"priority":0,"description":"Require immutable image tags."},
-    {"id":"allow-canary-latest","name":"Allow canary latest image","source":"manifest","decision":"allow","selector":{"kind":"Deployment","labels":{"imageTag":"latest","track":"canary"}},"enabled":true,"priority":0,"description":"Canary image promotion window."},
-    {"id":"deny-public-service","name":"Deny public services","source":"rego","decision":"deny","selector":{"kind":"Service","labels":{"exposure":"public"}},"enabled":true,"priority":0,"description":"Public services require a reviewed ingress."},
-    {"id":"allow-internal-ingress","name":"Allow internal ingress service","source":"manifest","decision":"allow","selector":{"kind":"Service","labels":{"exposure":"public","ingress":"internal"}},"enabled":true,"priority":0,"description":"Internal ingress gateway exception."}
+    {
+      "id": "deny-privileged",
+      "name": "Deny privileged pods",
+      "source": "rego",
+      "decision": "deny",
+      "selector": { "kind": "Pod", "labels": { "security": "privileged" } },
+      "enabled": true,
+      "priority": 0,
+      "description": "Baseline workload hardening."
+    },
+    {
+      "id": "allow-builder-privileged",
+      "name": "Allow builder pods",
+      "source": "manifest",
+      "decision": "allow",
+      "selector": {
+        "kind": "Pod",
+        "namespace": "build",
+        "labels": { "security": "privileged" }
+      },
+      "enabled": true,
+      "priority": 0,
+      "description": "Build images need elevated access."
+    },
+    {
+      "id": "deny-latest-image",
+      "name": "Deny latest image tag",
+      "source": "conftest",
+      "decision": "deny",
+      "selector": { "kind": "Deployment", "labels": { "imageTag": "latest" } },
+      "enabled": true,
+      "priority": 0,
+      "description": "Require immutable image tags."
+    },
+    {
+      "id": "allow-canary-latest",
+      "name": "Allow canary latest image",
+      "source": "manifest",
+      "decision": "allow",
+      "selector": {
+        "kind": "Deployment",
+        "labels": { "imageTag": "latest", "track": "canary" }
+      },
+      "enabled": true,
+      "priority": 0,
+      "description": "Canary image promotion window."
+    },
+    {
+      "id": "deny-public-service",
+      "name": "Deny public services",
+      "source": "rego",
+      "decision": "deny",
+      "selector": { "kind": "Service", "labels": { "exposure": "public" } },
+      "enabled": true,
+      "priority": 0,
+      "description": "Public services require a reviewed ingress."
+    },
+    {
+      "id": "allow-internal-ingress",
+      "name": "Allow internal ingress service",
+      "source": "manifest",
+      "decision": "allow",
+      "selector": {
+        "kind": "Service",
+        "labels": { "exposure": "public", "ingress": "internal" }
+      },
+      "enabled": true,
+      "priority": 0,
+      "description": "Internal ingress gateway exception."
+    }
   ],
   "exceptions": [
-    {"id":"breakglass-privileged","name":"Break-glass privileged workload","selector":{"kind":"Pod","namespace":"ops","labels":{"breakglass":"true","security":"privileged"}},"suppresses":["deny-privileged"],"reason":"Incident response with an approved break-glass label.","enabled":true},
-    {"id":"approved-latest","name":"Approved temporary image tag","selector":{"kind":"Deployment","labels":{"imageTag":"latest","approved":"true"}},"suppresses":["deny-latest-image"],"reason":"Temporary security exception with approval.","enabled":true}
+    {
+      "id": "breakglass-privileged",
+      "name": "Break-glass privileged workload",
+      "selector": {
+        "kind": "Pod",
+        "namespace": "ops",
+        "labels": { "breakglass": "true", "security": "privileged" }
+      },
+      "suppresses": ["deny-privileged"],
+      "reason": "Incident response with an approved break-glass label.",
+      "enabled": true
+    },
+    {
+      "id": "approved-latest",
+      "name": "Approved temporary image tag",
+      "selector": {
+        "kind": "Deployment",
+        "labels": { "imageTag": "latest", "approved": "true" }
+      },
+      "suppresses": ["deny-latest-image"],
+      "reason": "Temporary security exception with approval.",
+      "enabled": true
+    }
   ],
   "resources": [
-    {"id":"builder","kind":"Pod","namespace":"build","name":"image-builder","labels":{"security":"privileged"},"data":{}},
-    {"id":"canary","kind":"Deployment","namespace":"shop","name":"checkout-canary","labels":{"imageTag":"latest","track":"canary"},"data":{}},
-    {"id":"gateway","kind":"Service","namespace":"platform","name":"internal-gateway","labels":{"exposure":"public","ingress":"internal"},"data":{}},
-    {"id":"breakglass","kind":"Pod","namespace":"ops","name":"incident-shell","labels":{"security":"privileged","breakglass":"true"},"data":{}},
-    {"id":"approved","kind":"Deployment","namespace":"shop","name":"approved-hotfix","labels":{"imageTag":"latest","approved":"true"},"data":{}}
+    {
+      "id": "builder",
+      "kind": "Pod",
+      "namespace": "build",
+      "name": "image-builder",
+      "labels": { "security": "privileged" },
+      "data": {}
+    },
+    {
+      "id": "canary",
+      "kind": "Deployment",
+      "namespace": "shop",
+      "name": "checkout-canary",
+      "labels": { "imageTag": "latest", "track": "canary" },
+      "data": {}
+    },
+    {
+      "id": "gateway",
+      "kind": "Service",
+      "namespace": "platform",
+      "name": "internal-gateway",
+      "labels": { "exposure": "public", "ingress": "internal" },
+      "data": {}
+    },
+    {
+      "id": "breakglass",
+      "kind": "Pod",
+      "namespace": "ops",
+      "name": "incident-shell",
+      "labels": { "security": "privileged", "breakglass": "true" },
+      "data": {}
+    },
+    {
+      "id": "approved",
+      "kind": "Deployment",
+      "namespace": "shop",
+      "name": "approved-hotfix",
+      "labels": { "imageTag": "latest", "approved": "true" },
+      "data": {}
+    }
   ]
 }
