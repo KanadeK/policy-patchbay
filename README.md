@@ -1,6 +1,6 @@
 # Policy Patchbay
 
-[![CI](https://github.com/KanadeK/policy-patchbay/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/policy-patchbay/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/KanadeK/policy-patchbay)](https://github.com/KanadeK/policy-patchbay/releases)
+[![CI](https://github.com/KanadeK/policy-patchbay/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/policy-patchbay/actions/workflows/ci.yml) [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/KanadeK/policy-patchbay)](https://github.com/KanadeK/policy-patchbay/releases)
 
 **Policy Patchbay turns OPA/Rego, Conftest results, and normalized policy manifests into an explainable, offline map of coverage, contradictory decisions, exception chains, and change impact.** Current status: **v0.1.0**.
 
